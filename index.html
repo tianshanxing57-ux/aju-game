@@ -1783,6 +1783,7 @@ function toggle3D() {
   toast(hi3D ? '背景氛围特效：高' : '背景氛围特效：简（高帧省电）');
 }
 function toggleFull() {
+  if (window.AjuApp) { window.AjuApp.toggleOrientation(); return; } // 安卓版本来就是全屏，这个键改为横竖屏切换
   const el = document.documentElement;
   const fs = document.fullscreenElement || document.webkitFullscreenElement;
   const req = el.requestFullscreen || el.webkitRequestFullscreen;
